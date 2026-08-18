@@ -1,9 +1,19 @@
 /* CSS */
 
+/*
+  Palette
+  -------------------------------------------------
+  Background   : #ffffff  (white)
+  Text         : #000000  (black)
+  Muted text   : #666666  (grey)
+  Rules/borders: #000000 black, #dddddd light grey
+  Accent/links : #3333ff, invert to white-on-accent on hover
+*/
+
 body {
 	background-attachment: fixed;
-	background-color: #5A00CC;
-	color: #ffffff;
+	background-color: #ffffff;
+	color: #000000;
 	font-family: "Roboto", sans-serif;
 	font-size: 18px;
 	line-height: 26px;
@@ -21,13 +31,13 @@ body {
 /* ------------------------------------------------- */
 
 p {	
-	color: #fff;
+	color: #000000;
 	margin: 0 0 12px 0;
 	white-space: normal;
 }
 
 p.small {
-	color: #ffffff;
+	color: #666666;
 	font-size: 12px;
 	line-height: 18px;
 	margin: 0 0 12px 0;
@@ -35,7 +45,7 @@ p.small {
 }
 
 p.date {
-	color: #ffffff;
+	color: #666666;
 	font-size: 12px;
 	line-height: 18px;
 	margin: 0 0 12px 0;
@@ -43,7 +53,7 @@ p.date {
 }
 
 p.footer {
-	color: #ffffff;
+	color: #666666;
 	font-size: 12px;
 	line-height: 18px;
 	margin: 40px 0 12px 0;
@@ -51,8 +61,8 @@ p.footer {
 }
 
 h1.header {
-	border-top: 1px solid #ffffff;
-	color: #ffffff;
+	border-top: 1px solid #000000;
+	color: #000000;
 	font-size: 18px;
 	font-weight: bold;
 	line-height: 26px;
@@ -61,8 +71,8 @@ h1.header {
 }
 
 h1.header2 {
-	border-top: 1px solid #ffffff;
-	color: #ffffff;
+	border-top: 1px solid #000000;
+	color: #000000;
 	font-size: 18px;	
 	font-weight: bold;
 	line-height: 26px;
@@ -71,7 +81,7 @@ h1.header2 {
 }
 
 h1 {
-	color: #ffffff;
+	color: #000000;
 	font-size: 18px;
 	font-weight: 700;
 	line-height: 26px;
@@ -80,7 +90,7 @@ h1 {
 }
 
 h1.pullquote {
-	color: #ffffff;
+	color: #000000;
 	font-size: 22px;	
 	line-height: 26px;
 	margin: 0 0 20px 0;
@@ -89,7 +99,7 @@ h1.pullquote {
 }
 
 h2 {
-	color: #ffffff;
+	color: #000000;
 	font-size: 18px;
 	line-height: 26px;
 	margin: 16px 0 3px 0;
@@ -101,7 +111,7 @@ h3 {
 	line-height: 26px;
 	margin: 16px 0 3px 16px;
 	font-weight: normal;
-	color: #ffffff;
+	color: #000000;
 }
 
 h4 {
@@ -109,9 +119,9 @@ h4 {
 	line-height: 26px;
 	margin: 0 0 20px 0;
 	padding: 4px 0 0 0;
-	border-top: 1px solid #ffffff;
+	border-top: 1px solid #000000;
 	font-weight: bold;
-	color: #ffffff;
+	color: #000000;
 }
 
 ul {	
@@ -126,29 +136,29 @@ li.space {
 }
 
 ul.ruled {
-	border-bottom: 1px solid #eeeeee;
+	border-bottom: 1px solid #dddddd;
 	font-weight: normal;
 	font-size: 18px;
 	line-height: 24px;
 	list-style-type: none;
-	color: #eeeeee;
+	color: #000000;
 	margin: 0;
 	display: block;
 }
 
 li.ruled {
-	border-top: 1px solid #eeeeee;
+	border-top: 1px solid #dddddd;
 	padding: 8px 0 8px 0;
-	color: #eeeeee;
+	color: #000000;
 	display: block;
 }
 
 li.ruled a {
-	color: #eeeeee !important;
+	color: #3333ff !important;
 }
 
 li.ruled a:hover {
-	color: #5a00cc !important;
+	color: #ffffff !important;
 }
 
 
@@ -157,22 +167,22 @@ li.ruled a:hover {
 
 a {
 	text-decoration: none;
-	color: yellow;
-	border-bottom: 1px dotted yellow;
+	color: #3333ff;
+	border-bottom: 1px dotted #3333ff;
 	padding-bottom: 1px;
 }
 
 a:hover {
-	border-bottom: 1px dotted yellow;
+	border-bottom: 1px dotted #3333ff;
 	padding-bottom: 1px;
-	color: #5a00cc !important;
-	background-color: yellow;
+	color: #ffffff !important;
+	background-color: #3333ff;
 }
 
 a:visited {
 	text-decoration: none;
-	color: yellow;
-	border-bottom: 1px dotted yellow;
+	color: #3333ff;
+	border-bottom: 1px dotted #3333ff;
 	padding-bottom: 1px;
 }
 
@@ -186,8 +196,8 @@ h1 a {
 h1 a:hover {
 	border: none;
 	text-decoration: none;
-	color: #333333;
-	background: yellow;
+	color: #ffffff;
+	background: #3333ff;
 }
 
 h1 a:visited {
@@ -199,8 +209,8 @@ h1 a:visited {
 h2 a, h3 a {
 	border: none;
 	text-decoration: none;
-	color: #ffffff;
-	border-bottom: 1px solid #ffffff;
+	color: #000000;
+	border-bottom: 1px solid #3333ff;
 	padding-bottom: 2px;
 	background: none;
 }
@@ -208,56 +218,56 @@ h2 a, h3 a {
 h2 a:hover, h3 a:hover {
 	border: none;
 	text-decoration: none;
-	color: #333333;
-	background: yellow;
-	border-bottom: 1px solid #333333;
+	color: #ffffff;
+	background: #3333ff;
+	border-bottom: 1px solid #3333ff;
 	padding-bottom: 2px;
 }
 
 h2 a:visited, h3 a:visited {
 	border: none;
 	text-decoration: none;
-	color: #ffffff;
-	border-bottom: 1px solid #ffffff;
+	color: #000000;
+	border-bottom: 1px solid #3333ff;
 	padding-bottom: 2px;
 }
 
 h1.header a {
 	border: none;
 	text-decoration: none;
-	color: #ffffff;
+	color: #000000;
 }
 
 h1.header a:hover {
 	border: none;
 	text-decoration: none;
-	color: #333333;
-	background: yellow;
+	color: #ffffff;
+	background: #3333ff;
 }
 
 h1.header a:visited {
 	border: none;
 	text-decoration: none;
-	color: #ffffff;
+	color: #000000;
 }
 
 ul.ruled a {
 	border: none;
 	text-decoration: none;
-	color: #666666;
+	color: #3333ff;
 }
 
 ul.ruled a:hover {
 	border: none;
 	text-decoration: none;
 	color: #ffffff;
-	background: yellow;
+	background: #3333ff;
 }
 
 ul.ruled a:visited {
 	border: none;
 	text-decoration: none;
-	color: #666666;
+	color: #3333ff;
 }
 
 /* Modifiers */
@@ -274,48 +284,48 @@ ul.ruled a:visited {
 /* ------------------------------------------------- */
 
 #navbar ul {
-	border-bottom: 1px solid #ffffff;
+	border-bottom: 1px solid #000000;
 	font-weight: normal;
 	font-size: 18px;
 	line-height: 26px;
 	list-style-type: none;
-	color: #ffffff;
+	color: #000000;
 	margin: 0;
 	display: block;
 }
 
 #navbar li {
-	border-top: 1px solid #ffffff;
+	border-top: 1px solid #000000;
 	padding: 4px 0 0 0;
-	margin: 0 0 2px 0;
+	margin: 0 0 4px 0;
 	display: block;
 }
 
 #navbar a {
 	text-decoration: none;
-	color: #ffffff;
+	color: #000000;
 	border: none;
 	display: block;
 }
 
 #navbar a:hover {
-	background: yellow;
+	background: #3333ff;
 	border: none;
-	color: #5a00cc;
+	color: #ffffff;
 	display: block;
 }
 
 #navbar a:active {
-	background: #5A00CC;
+	background: #ffffff;
 	border: none;
-	color: #ffffff;
+	color: #000000;
 	display: block;
 }
 
 #navbar a:visited {
 	text-decoration: none;
 	border: none;
-	color: #ffffff;
+	color: #000000;
 	display: block;
 }
 	
@@ -330,7 +340,7 @@ ul.ruled a:visited {
 }
 
 #topleft {
-	background: #5A00CC;
+	background: #ffffff;
 	float: left;
 	height: 90px;
 	margin: 0;
@@ -340,7 +350,7 @@ ul.ruled a:visited {
 }
 
 #topmiddle {
-	background: #5A00CC;
+	background: #ffffff;
 	float: left;
 	height: 90px;
 	margin: 0 0 0 230px;
@@ -353,7 +363,7 @@ ul.ruled a:visited {
 	width: 200px;
 	height: 100%;
 	position: fixed;
-	background: #5A00CC;
+	background: #ffffff;
 	margin: 120px 0 0 0;
 	padding: 10px 10px 20px 20px;
 }
@@ -363,14 +373,14 @@ ul.ruled a:visited {
 	height: 100%;
 	padding: 10px 20px 20px 10px;
 	float: left;
-	background: #5A00CC;
+	background: #ffffff;
 	margin: 0 0 0 230px;
 }
 
 #hshot {
 	float: left; 
 	max-width: 25%; 
-	margin: 0 1rem 1rem 0; 
+	margin: 0.3em 1rem 1rem 0; 
 	border-radius: 6px;
 }
 
