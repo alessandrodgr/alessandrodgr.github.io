@@ -1,460 +1,161 @@
-/* CSS */
-
 /*
   Palette
   -------------------------------------------------
-  Background   : #ffffff  (white)
-  Text         : #000000  (black)
-  Muted text   : #666666  (grey)
-  Rules/borders: #000000 black, #dddddd light grey
-  Accent/links : #3333ff, invert to white-on-accent on hover
+  One white page, black rules, one blue. Blue means "link";
+  hovering inverts it to white on blue.
 */
+:root {
+	--paper: #ffffff;
+	--ink: #000000;
+	--muted: #666666;
+	--rule: #dddddd;
+	--accent: #3333ff;
+
+	--column: 200px;   /* menu column */
+	--label: 156px;    /* label column inside the content */
+	--gap: 20px;       /* between columns, and page margin */
+	--header: 120px;   /* height of the top band on wide screens */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
-	background-attachment: fixed;
-	background-color: #ffffff;
-	color: #000000;
-	font-family: "Roboto", sans-serif;
-	font-size: 18px;
-	line-height: 26px;
-	margin: 0;
-	padding: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font: 18px/26px "Roboto", sans-serif;
 }
 
-* { 
-  margin: 0; 
-  padding: 0;
-}
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; }
 
-
-/* Standard HTML tags */
-/* ------------------------------------------------- */
-
-p {	
-	color: #000000;
-	margin: 0 0 12px 0;
-	white-space: normal;
-}
-
-p.small {
-	color: #666666;
-	font-size: 12px;
-	line-height: 18px;
-	margin: 0 0 12px 0;
-	padding: 0;
-}
-
-p.date {
-	color: #666666;
-	font-size: 12px;
-	line-height: 18px;
-	margin: 0 0 12px 0;
-	padding: 0;
-}
-
-p.footer {
-	color: #666666;
-	font-size: 12px;
-	line-height: 18px;
-	margin: 40px 0 12px 0;
-	padding: 6px 0 0 0;
-}
-
-h1.header {
-	border-top: 1px solid #000000;
-	color: #000000;
-	font-size: 18px;
-	font-weight: bold;
-	line-height: 26px;
-	margin: 0 0 20px 0;
-	padding: 4px 0 0 0;
-}
-
-h1.header2 {
-	border-top: 1px solid #000000;
-	color: #000000;
-	font-size: 18px;	
-	font-weight: bold;
-	line-height: 26px;
-	margin: 40px 0 12px 0;
-	padding: 4px 0 0 0;
-}
-
-h1 {
-	color: #000000;
-	font-size: 18px;
-	font-weight: 700;
-	line-height: 26px;
-	margin: 0;
-	padding: 4px 0 0 0;
-}
-
-h1.pullquote {
-	color: #000000;
-	font-size: 22px;	
-	line-height: 26px;
-	margin: 0 0 20px 0;
-	padding: 4px 0 0 0;
-	font-weight: 600;
-}
-
-h2 {
-	color: #000000;
-	font-size: 18px;
-	line-height: 26px;
-	margin: 16px 0 3px 0;
-	font-weight: bold;
-}
-
-h3 {
-	font-size: 18px;	
-	line-height: 26px;
-	margin: 16px 0 3px 16px;
-	font-weight: normal;
-	color: #000000;
-}
-
-h4 {
-	font-size: 18px;	
-	line-height: 26px;
-	margin: 0 0 20px 0;
-	padding: 4px 0 0 0;
-	border-top: 1px solid #000000;
-	font-weight: bold;
-	color: #000000;
-}
-
-ul {	
-	list-style-position: outside;
-	margin: 0 20px 0 15px;
-	/* list-style-image: url(bullet.gif); */
-	list-style: square;
-}
-
-li.space {
-	padding: 0 0 8px 0;
-}
-
-ul.ruled {
-	border-bottom: 1px solid #dddddd;
-	font-weight: normal;
-	font-size: 18px;
-	line-height: 24px;
-	list-style-type: none;
-	color: #000000;
-	margin: 0;
-	display: block;
-}
-
-li.ruled {
-	border-top: 1px solid #dddddd;
-	padding: 8px 0 8px 0;
-	color: #000000;
-	display: block;
-}
-
-li.ruled a {
-	color: #3333ff !important;
-}
-
-li.ruled a:hover {
-	color: #ffffff !important;
+/* Cross-fade between pages, so the header and menu stay put */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition { navigation: auto; }
 }
 
 
-/* Regular hyperlinks */
+/* Links */
 /* ------------------------------------------------- */
 
 a {
-	text-decoration: none;
-	color: #3333ff;
-	border-bottom: 1px dotted #3333ff;
-	padding-bottom: 1px;
+	color: var(--accent);
+	text-decoration: underline dotted 1px;
+	text-underline-offset: 4px;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
 }
 
 a:hover {
-	border-bottom: 1px dotted #3333ff;
-	padding-bottom: 1px;
-	color: #ffffff !important;
-	background-color: #3333ff;
-}
-
-a:visited {
+	background: var(--accent);
+	color: var(--paper);
 	text-decoration: none;
-	color: #3333ff;
-	border-bottom: 1px dotted #3333ff;
-	padding-bottom: 1px;
 }
 
-h1 a {
-	border: none;
-	text-decoration: none;
-	color: #000000;
-	background: none;
-}
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-h1 a:hover {
-	border: none;
-	text-decoration: none;
-	color: #ffffff;
-	background: #3333ff;
-}
+.name a, .affiliation a, .menu a, .entry .title a { text-decoration: none; }
+.name a:not(:hover), .affiliation a:not(:hover), .menu a:not(:hover) { color: var(--ink); }
 
-h1 a:visited {
-	border: none;
-	text-decoration: none;
-	color: #000000;
-}
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: var(--gap); top: 0; z-index: 1; background: var(--paper); }
 
-h2 a, h3 a {
-	border: none;
-	text-decoration: none;
-	color: #000000;
-	border-bottom: 1px solid #3333ff;
-	padding-bottom: 2px;
-	background: none;
-}
 
-h2 a:hover, h3 a:hover {
-	border: none;
-	text-decoration: none;
-	color: #ffffff;
-	background: #3333ff;
-	border-bottom: 1px solid #3333ff;
-	padding-bottom: 2px;
-}
-
-h2 a:visited, h3 a:visited {
-	border: none;
-	text-decoration: none;
-	color: #000000;
-	border-bottom: 1px solid #3333ff;
-	padding-bottom: 2px;
-}
-
-h1.header a {
-	border: none;
-	text-decoration: none;
-	color: #000000;
-}
-
-h1.header a:hover {
-	border: none;
-	text-decoration: none;
-	color: #ffffff;
-	background: #3333ff;
-}
-
-h1.header a:visited {
-	border: none;
-	text-decoration: none;
-	color: #000000;
-}
-
-ul.ruled a {
-	border: none;
-	text-decoration: none;
-	color: #3333ff;
-}
-
-ul.ruled a:hover {
-	border: none;
-	text-decoration: none;
-	color: #ffffff;
-	background: #3333ff;
-}
-
-ul.ruled a:visited {
-	border: none;
-	text-decoration: none;
-	color: #3333ff;
-}
-
-/* Modifiers */
-
-.plain {
-	font-weight: normal;
-}
-
-.image {
-	margin: 20px 0 20px 0;
-}
-
-/* Nav bar tags */
+/* Page grid: menu | content */
 /* ------------------------------------------------- */
 
-#navbar ul {
-	border-bottom: 1px solid #000000;
-	font-weight: normal;
-	font-size: 18px;
-	line-height: 26px;
-	list-style-type: none;
-	color: #000000;
-	margin: 0;
-	display: block;
+.page {
+	display: grid;
+	grid-template-columns: var(--column) minmax(0, 1fr);
+	grid-template-rows: var(--header) auto;
+	column-gap: var(--gap);
+	max-width: 840px;
+	margin: 0 auto;
+	padding: 20px var(--gap) 80px;
 }
 
-#navbar li {
-	border-top: 1px solid #000000;
-	padding: 4px 0 0 0;
-	margin: 0 0 4px 0;
-	display: block;
-}
+.name, .affiliation { border-top: 1px solid var(--ink); padding-top: 4px; font-weight: 700; }
 
-#navbar a {
-	text-decoration: none;
-	color: #000000;
-	border: none;
-	display: block;
-}
+/* Name and menu both span the full height, so they stay in view while scrolling */
+.name { grid-area: 1 / 1 / -1 / 2; align-self: start; position: sticky; top: 20px; }
+.menu { grid-area: 1 / 1 / -1 / 2; align-self: start; position: sticky; top: calc(20px + var(--header)); margin-top: var(--header); }
+.affiliation { grid-area: 1 / 2; align-self: start; }
+.content { grid-area: 2 / 2; }
 
-#navbar a:hover {
-	background: #3333ff;
-	border: none;
-	color: #ffffff;
-	display: block;
-}
+.menu ul { border-bottom: 1px solid var(--ink); }
+.menu a { display: block; border-top: 1px solid var(--ink); padding: 4px 0; }
+.menu a[aria-current] { font-weight: 700; }
+.menu a[aria-current]:not(:hover) { color: var(--accent); }
 
-#navbar a:active {
-	background: #ffffff;
-	border: none;
-	color: #000000;
-	display: block;
-}
 
-#navbar a:visited {
-	text-decoration: none;
-	border: none;
-	color: #000000;
-	display: block;
-}
-	
-
-/* Main page layout */
+/* Content: every row is label | text */
 /* ------------------------------------------------- */
 
-#wrapper {
-	margin-left: auto;
-	margin-right: auto;
-	width: 840px;
+h1, h2 { font-size: inherit; line-height: inherit; font-weight: 700; }
+
+.content > h1 {
+	border-top: 1px solid var(--ink);
+	padding: 4px 0 20px;
 }
 
-#topleft {
-	background: #ffffff;
-	float: left;
-	height: 90px;
-	margin: 0;
-	position: fixed;
-	padding: 20px 10px 10px 20px;
-	width: 200px;
+.block, .entry {
+	display: grid;
+	grid-template-columns: var(--label) minmax(0, 1fr);
+	column-gap: var(--gap);
 }
 
-#topmiddle {
-	background: #ffffff;
-	float: left;
-	height: 90px;
-	margin: 0 0 0 230px;
-	padding: 20px 20px 10px 10px;
-	position: inherit;
-	width: 580px;
-}
+.block { border-top: 1px solid var(--ink); padding: 4px 0 40px; }
+.block p + p { margin-top: 12px; }
 
-#navbar {
-	width: 200px;
-	height: 100%;
-	position: fixed;
-	background: #ffffff;
-	margin: 120px 0 0 0;
-	padding: 10px 10px 20px 20px;
-}
+.intro { border-top: 0; padding: 0 0 40px; }
+.intro .photo { border-radius: 6px; margin-top: 5px; }
 
-#contentarea {
-	width: 580px;
-	height: 100%;
-	padding: 10px 20px 20px 10px;
-	float: left;
-	background: #ffffff;
-	margin: 0 0 0 230px;
-}
+.squares { list-style: square; padding-left: 18px; }
 
-#hshot {
-	float: left; 
-	max-width: 25%; 
-	margin: 0.3em 1rem 1rem 0; 
-	border-radius: 6px;
-}
+/* Lists of papers, news and courses */
+.group + .group { margin-top: 48px; }
+.group > h2 { border-top: 1px solid var(--ink); padding: 4px 0 12px; }
 
-/* Appended responsive rules */
+.entry { border-top: 1px solid var(--rule); padding: 10px 0 12px; }
+.entries { border-bottom: 1px solid var(--rule); }
+h1 + .entries .entry:first-child { border-top-color: var(--ink); }
+.entry .label { font-weight: 700; }
+.entry small { display: block; font-size: 16px; line-height: 24px; font-weight: 400; color: var(--muted); }
+
+.further { margin-top: 32px; }
 
 
-/* ---------- Responsive tweaks (only for narrow screens) ---------- */
+/* Tablet: menu moves on top */
+/* ------------------------------------------------- */
+
 @media (max-width: 1023px) {
-	#wrapper {
-		width: auto !important;
-	}
+	.page { display: block; padding-bottom: 60px; }
+	.name, .menu { position: static; margin: 0; }
+	.name, .affiliation { padding-bottom: 16px; }
 
-	#topleft {
-		float: none !important;
-		position: relative !important;
-		height: auto !important;
-		width: auto;
-		padding-bottom: 0;
-		padding-left: 10px !important;
-	}
+	.menu { padding-bottom: 28px; }
+	.menu ul { display: flex; gap: 12px; border: 0; }
+	.menu li { flex: 1 1 auto; }
+	.menu a { padding: 8px 0 10px; }
 
-	#topleft h1.header {
-		margin-bottom: 0 !important;
-	}
-
-	#topmiddle {
-		float: none !important;
-		position: relative !important;
-		margin-left: 0 !important;
-		height: auto !important;
-		width: auto !important;
-	}
-
-	#topmiddle h1.header {
-		margin-bottom: 0 !important;
-	}
-
-	#navbar {
-		float: none !important;
-		position: relative !important;
-		margin-top: 0 !important;
-		padding-left: 10px !important;
-		width: auto !important;
-		padding-bottom: 0 !important;
-	}
-
-	#navbar ul {
-		display: flex;
-		gap: 12px;          /* space between items */
-		list-style: none;  /* remove bullets */
-		padding: 0;
-		margin: 0;
-		border: 0;
-	}
-
-	#contentarea {
-		margin-left: 0 !important;
-		width: auto !important;
-	}
-
-	/* #hshot {
-		float: none !important;
-		max-width: 40%;
-		display: block;
-  		margin: 0 auto;
-		margin-bottom: 20px;
-	} */
+	/* Thicker rule instead of bold, so the items don't shift between pages */
+	.menu a[aria-current] { font-weight: 400; box-shadow: inset 0 3px var(--accent); border-color: var(--accent); }
 }
 
-/* Additional small-screen fine-tuning */
-@media (max-width: 480px) {
-  body, #contentarea, #sidebar {
-    font-size: 15px !important;
-  }
-  #navbar ul { gap:6px; font-size: 15px; }
-  #header h1 { font-size: 1.4em; }
+
+/* Phone: labels sit above their text */
+/* ------------------------------------------------- */
+
+@media (max-width: 600px) {
+	:root { --gap: 16px; }
+
+	body { font-size: 16px; line-height: 24px; }
+
+	.block, .entry { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+	.entry small { font-size: 15px; line-height: 22px; }
+	.entry .label small { display: inline; margin-left: 6px; }
+
+	.intro { row-gap: 16px; }
+	.intro .photo { width: 128px; }
 }
